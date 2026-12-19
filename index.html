@@ -206,4 +206,560 @@ input,textarea{width:100%;font-family:inherit;padding:13px 16px;border-radius:12
 input:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 14px rgba(0,255,102,.3);transform:translateY(-2px)}
 .form-msg{margin-top:14px;color:var(--primary);text-align:center;text-shadow:0 0 8px var(--glow)}
 .bale-box{text-align:center;margin-top:36px}
-.bale-box a{display:inline-flex;background:var(--primary);color:#000;padding:14px 32px;border-radius:999px;font-weight:900;box-shadow:0 0 24px var(--glow);animation:btn
+.bale-box a{display:inline-flex;background:var(--primary);color:#000;padding:14px 32px;border-radius:999px;font-weight:900;box-shadow:0 0 24px var(--glow);animation:btnGlow 2.2s ease-in-out infinite;transition:.3s}
+.bale-box a:hover{transform:translateY(-3px) scale(1.04)}
+footer{border-top:1px solid var(--border);padding:26px 0;background:#000;position:relative;z-index:2}
+body.light footer{background:#dfffd8}
+.footer-wrap{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted)}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo img{width:36px;height:36px;object-fit:contain;border-radius:8px;background:#000;border:1px solid var(--border);padding:2px;transition:.4s}
+.footer-logo:hover img{transform:rotate(360deg)}
+#topBtn{position:fixed;left:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--primary);background:var(--primary);color:#000;font-size:1.3rem;font-weight:900;cursor:pointer;display:none;z-index:90;box-shadow:0 0 22px var(--glow);animation:bounceSoft 2s ease-in-out infinite}
+@keyframes bounceSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.zoom{transform:scale(.92)}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+.hero-grid,.about-grid,.projects-grid,.services{grid-template-columns:1fr}
+.skills-grid,.form-row,.project-features{grid-template-columns:1fr}
+.menu-btn{display:block}
+.nav{position:absolute;top:72px;right:4%;left:4%;background:var(--card);border:1px solid var(--primary-dim);border-radius:18px;padding:20px;flex-direction:column;display:none;box-shadow:0 0 24px rgba(0,255,102,.25)}
+.nav.open{display:flex;animation:dropIn .35s ease both}
+@keyframes dropIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+#cursorGlow{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="preloader">
+  <img src="moz.png" alt="لوگوی BroTeX">
+  <p>BroTeX</p>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<canvas id="particles"></canvas>
+<div id="cursorGlow"></div>
+<div id="scrollProgress"></div>
+
+<header class="header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#home">
+      <img src="moz.png" alt="لوگوی BroTeX" class="logo-img">
+      <span class="brand">Bro<span style="color:var(--text)">TeX</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home">خانه</a>
+      <a href="#about">درباره من</a>
+      <a href="#skills">مهارت‌ها</a>
+      <a href="#projects">پروژه‌ها</a>
+      <a href="#experience">سوابق</a>
+      <a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">کانال بله</a>
+      <a href="#contact" class="contact-link">تماس</a>
+      <button class="theme-btn" id="themeBtn" aria-label="تغییر تم">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <span class="badge">✨ آماده همکاری در پروژه‌های جدید</span>
+        <h1>سلام، من <span class="glitch" data-text="BroTeX" dir="ltr">BroTeX</span> هستم</h1>
+        <h2><span id="typing"></span><span class="cursor">|</span></h2>
+        <p>برنامه‌نویسی هستم که تجربه ساخت وب‌سایت‌ها و اپلیکیشن‌های سریع، امن و کاربرپسند را دارد. تمرکز من روی ساخت تجربه‌های دیجیتال زیبا و کاربردی است.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn primary magnetic">مشاهده پروژه‌ها</a>
+          <a href="#contact" class="btn outline magnetic">تماس با من</a>
+          <a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener" class="btn ghost magnetic">کانال بله ↗</a>
+        </div>
+        <div class="socials">
+          <a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">کانال بله | BroTeX</a>
+          <a href="mailto:BroTeX.DeV@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="hero-card reveal zoom tilt" id="heroCard">
+        <span class="float-badge fb-1">&lt;/&gt; Code</span>
+        <span class="float-badge fb-2">⚡ Fast</span>
+        <div class="avatar">
+          <img src="moz.png" alt="لوگوی BroTeX" class="avatar-img">
+        </div>
+        <h3>BroTeX</h3>
+        <p>Frontend / Backend Developer</p>
+        <div class="hero-info">
+          <div><strong data-count="3">۰+</strong><span>سال تجربه</span></div>
+          <div><strong data-count="20">۰+</strong><span>پروژه انجام‌شده</span></div>
+          <div><strong data-count="15">۰+</strong><span>مشتری راضی</span></div>
+        </div>
+        <div class="code-box" dir="ltr">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <pre><code>const developer = {
+  name: "BroTeX",
+  skills: ["JavaScript", "React", "Python"],
+  hardWorker: true,
+  hireable: true
+};</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" dir="ltr" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Python</span><span>Django</span><span>Node.js</span><span>TypeScript</span><span>Tailwind</span><span>REST API</span><span>MongoDB</span>
+    </div>
+  </div>
+
+  <section class="section" id="about">
+    <div class="container reveal">
+      <span class="section-label">درباره من</span>
+      <h2 class="section-title">کمی درباره BroTeX بدانید</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>من BroTeX هستم؛ یک برنامه‌نویس علاقه‌مند به تکنولوژی که روی طراحی و توسعه وب‌سایت، ساخت رابط کاربری، توسعه سمت سرور و بهبود تجربه کاربری تمرکز کرده‌ام.</p>
+          <p>هدف من ساده است: ساخت محصولی تمیز، سریع و قابل توسعه که هم برای کاربر لذت‌بخش باشد و هم برای کسب‌وکار نتیجه ایجاد کند.</p>
+          <ul class="check-list">
+            <li>توسعه وب‌سایت ریسپانسیو و مدرن</li>
+            <li>ساخت پنل مدیریت و داشبورد</li>
+            <li>بهینه‌سازی سرعت و سئو</li>
+            <li>همکاری تیمی و تحویل پروژه سر وقت</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div><span>نام:</span><strong>BroTeX</strong></div>
+          <div><span>کانال بله:</span><strong dir="ltr"><a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">ble.ir/itz_brotex</a></strong></div>
+          <div><span>ایمیل:</span><strong dir="ltr">BroTeX.DeV@gmail.com</strong></div>
+          <div><span>وضعیت همکاری:</span><strong class="green">آماده همکاری</strong></div>
+          <a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener" class="btn primary full magnetic">عضویت در کانال بله</a>
+          <small>برای سفارش پروژه از طریق کانال بله در ارتباط باشید</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="skills">
+    <div class="container reveal">
+      <span class="section-label">مهارت‌ها</span>
+      <h2 class="section-title">تخصص‌ها و ابزارهایی که با آن‌ها کار می‌کنم</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-head"><span>HTML / CSS</span><b>95%</b></div><div class="bar"><span data-width="95%"></span></div></div>
+        <div class="skill-card"><div class="skill-head"><span>JavaScript</span><b>90%</b></div><div class="bar"><span data-width="90%"></span></div></div>
+        <div class="skill-card"><div class="skill-head"><span>React</span><b>85%</b></div><div class="bar"><span data-width="85%"></span></div></div>
+        <div class="skill-card"><div class="skill-head"><span>Python / Django</span><b>80%</b></div><div class="bar"><span data-width="80%"></span></div></div>
+        <div class="skill-card"><div class="skill-head"><span>Node.js</span><b>75%</b></div><div class="bar"><span data-width="75%"></span></div></div>
+        <div class="skill-card"><div class="skill-head"><span>طراحی رابط کاربری</span><b>82%</b></div><div class="bar"><span data-width="82%"></span></div></div>
+      </div>
+      <div class="tags">
+        <span>React</span><span>Next.js</span><span>TypeScript</span><span>Vue</span><span>Tailwind CSS</span><span>REST API</span><span>SQL</span><span>MongoDB</span><span>Docker</span><span>Linux</span><span>Figma</span><span>WordPress</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">نمونه‌کارها</span>
+        <h2 class="section-title">پروژه‌های BroTeX</h2>
+        <p class="section-sub">۶ پروژه‌ی واقعی با نام، توضیح، امکانات و تکنولوژی مشخص — برای دیدن دمو یا سفارش پروژه‌ی مشابه، از طریق کانال بله پیام بدهید.</p>
+      </div>
+      <div class="filters reveal">
+        <button class="filter active" data-filter="all">همه پروژه‌ها</button>
+        <button class="filter" data-filter="frontend">فرانت‌اند</button>
+        <button class="filter" data-filter="backend">بک‌اند</button>
+        <button class="filter" data-filter="fullstack">فول‌استک</button>
+      </div>
+      <div class="projects-grid">
+
+        <article class="project-card reveal" data-category="frontend">
+          <div class="project-cover">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="پروژه فروشگاه اینترنتی شاپینو" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/shopino1/900/550'">
+            <span class="project-cat">فرانت‌اند</span>
+          </div>
+          <div class="project-body">
+            <h3>شاپینو <span class="en">| Shopino</span></h3>
+            <p class="project-desc">فروشگاه اینترنتی کامل و مدرن برای فروش آنلاین محصولات با تجربه کاربری روان؛ از صفحه اصلی و لیست محصولات تا سبد خرید و پرداخت.</p>
+            <ul class="project-features">
+              <li>سبد خرید و علاقه‌مندی‌ها</li>
+              <li>جستجو و فیلتر پیشرفته محصولات</li>
+              <li>صفحه جزئیات محصول و گالری عکس</li>
+              <li>اتصال به درگاه پرداخت</li>
+              <li>ثبت سفارش و پیگیری آن</li>
+              <li>کاملاً ریسپانسیو برای موبایل</li>
+            </ul>
+            <div class="project-role"><b>نقش من:</b> توسعه‌دهنده فرانت‌اند — طراحی رابط کاربری و اتصال به API</div>
+            <div class="techs"><span>React</span><span>Tailwind CSS</span><span>REST API</span><span>JavaScript</span></div>
+            <div class="project-links"><a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">درخواست دمو در بله ↗</a></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="fullstack">
+          <div class="project-cover">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="پروژه داشبورد تحلیلی دیتاویو" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/dataview2/900/550'">
+            <span class="project-cat">فول‌استک</span>
+          </div>
+          <div class="project-body">
+            <h3>دیتاویو <span class="en">| DataView</span></h3>
+            <p class="project-desc">داشبورد مدیریتی و تحلیلی برای مشاهده زنده‌ی آمار فروش، کاربران و درآمد کسب‌وکار در یک نگاه — با نمودارهای تعاملی و گزارش‌گیری.</p>
+            <ul class="project-features">
+              <li>نمودارهای زنده فروش و درآمد</li>
+              <li>مدیریت کاربران و سطح دسترسی</li>
+              <li>گزارش‌گیری و خروجی اکسل</li>
+              <li>احراز هویت و ورود امن</li>
+              <li>فیلتر تاریخ و دسته‌بندی</li>
+              <li>بهینه‌سازی سرعت بارگذاری</li>
+            </ul>
+            <div class="project-role"><b>نقش من:</b> برنامه‌نویس فول‌استک — فرانت‌اند، بک‌اند و دیتابیس</div>
+            <div class="techs"><span>Next.js</span><span>Node.js</span><span>Chart.js</span><span>MongoDB</span></div>
+            <div class="project-links"><a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">درخواست دمو در بله ↗</a></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="backend">
+          <div class="project-cover">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="پروژه سیستم مدیریت مشتریان مشتریار" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/crm3/900/550'">
+            <span class="project-cat">بک‌اند</span>
+          </div>
+          <div class="project-body">
+            <h3>مشتریار <span class="en">| Moshtariar CRM</span></h3>
+            <p class="project-desc">سیستم مدیریت ارتباط با مشتری (CRM) برای کسب‌وکارها؛ ثبت و پیگیری مشتریان، سفارش‌ها، تیکت‌ها و کمپین‌های فروش در یک پنل یکپارچه و امن.</p>
+            <ul class="project-features">
+              <li>ثبت و دسته‌بندی مشتریان</li>
+              <li>پیگیری سفارش و وضعیت فروش</li>
+              <li>سیستم تیکت و پشتیبانی داخلی</li>
+              <li>یادآور پیگیری مشتری</li>
+              <li>گزارش‌گیری از عملکرد فروش</li>
+              <li>سطوح دسترسی تیمی</li>
+            </ul>
+            <div class="project-role"><b>نقش من:</b> توسعه‌دهنده بک‌اند — طراحی API و دیتابیس</div>
+            <div class="techs"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>REST API</span></div>
+            <div class="project-links"><a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">درخواست دمو در بله ↗</a></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="frontend">
+          <div class="project-cover">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="پروژه وب‌سایت شرکتی تکنوصنعت" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/techno4/900/550'">
+            <span class="project-cat">فرانت‌اند</span>
+          </div>
+          <div class="project-body">
+            <h3>تکنوصنعت <span class="en">| TechnoSanat</span></h3>
+            <p class="project-desc">وب‌سایت شرکتی مدرن برای یک شرکت صنعتی؛ معرفی شرکت و محصولات، درخواست پیش‌فاکتور و جذب مشتری سازمانی با طراحی حرفه‌ای و سئوی تکنیکال.</p>
+            <ul class="project-features">
+              <li>معرفی شرکت و تیم کاری</li>
+              <li>کاتالوگ محصولات و خدمات</li>
+              <li>فرم درخواست پیش‌فاکتور</li>
+              <li>سئو و سرعت بالا</li>
+              <li>انیمیشن هنگام اسکرول</li>
+              <li>نسخه موبایل و تبلت</li>
+            </ul>
+            <div class="project-role"><b>نقش من:</b> طراح و توسعه‌دهنده فرانت‌اند</div>
+            <div class="techs"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>SEO</span></div>
+            <div class="project-links"><a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">درخواست دمو در بله ↗</a></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="fullstack">
+          <div class="project-cover">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="پروژه سامانه رزرو آنلاین رزروینو" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/reservino5/900/550'">
+            <span class="project-cat">فول‌استک</span>
+          </div>
+          <div class="project-body">
+            <h3>رزروینو <span class="en">| Reservino</span></h3>
+            <p class="project-desc">سامانه رزرو آنلاین نوبت و میز برای رستوران‌ها و مراکز خدماتی؛ مشتری زمان را انتخاب می‌کند، پرداخت بیعانه انجام می‌شود و یادآوری پیامکی ارسال می‌گردد.</p>
+            <ul class="project-features">
+              <li>تقویم نوبت‌دهی آنلاین</li>
+              <li>انتخاب ساعت و ظرفیت خالی</li>
+              <li>پرداخت بیعانه آنلاین</li>
+              <li>پیامک تأیید و یادآوری</li>
+              <li>پنل مدیریت رزروها</li>
+              <li>لغو و جابه‌جایی رزرو</li>
+            </ul>
+            <div class="project-role"><b>نقش من:</b> برنامه‌نویس فول‌استک — کل سامانه از صفر تا انتشار</div>
+            <div class="techs"><span>Vue.js</span><span>Node.js</span><span>MongoDB</span><span>SMS API</span></div>
+            <div class="project-links"><a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">درخواست دمو در بله ↗</a></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="frontend">
+          <div class="project-cover">
+            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=900&q=80" alt="پروژه مدیریت وظایف تسکینو" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/taskino6/900/550'">
+            <span class="project-cat">فرانت‌اند</span>
+          </div>
+          <div class="project-body">
+            <h3>تسکینو <span class="en">| Taskino</span></h3>
+            <p class="project-desc">وب‌اپلیکیشن مدیریت وظایف و برنامه‌ریزی روزانه؛ ساخت لیست کارها، تعیین اولویت و موعد تحویل، دسته‌بندی پروژه‌ها و همکاری با اعضای تیم.</p>
+            <ul class="project-features">
+              <li>ساخت و مدیریت وظایف روزانه</li>
+              <li>اولویت‌بندی و موعد تحویل</li>
+              <li>دسته‌بندی پروژه‌ها و برچسب‌ها</li>
+              <li>یادآور و اعلان مرورگر</li>
+              <li>حالت تیره و روشن</li>
+              <li>ذخیره‌سازی امن اطلاعات</li>
+            </ul>
+            <div class="project-role"><b>نقش من:</b> توسعه‌دهنده فرانت‌اند — رابط کاربری و منطق برنامه</div>
+            <div class="techs"><span>React</span><span>TypeScript</span><span>Tailwind CSS</span></div>
+            <div class="project-links"><a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">درخواست دمو در بله ↗</a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="experience">
+    <div class="container reveal">
+      <span class="section-label">سوابق کاری</span>
+      <h2 class="section-title">مسیر حرفه‌ای BroTeX</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal"><span class="year">۱۴۰۳ - اکنون</span><h3>برنامه‌نویس ارشد فرانت‌اند</h3><p class="company">BroTeX | فریلنس</p><p>توسعه رابط کاربری محصولات وب، بهبود سرعت سایت و همکاری با تیم طراحی و بک‌اند.</p></div>
+        <div class="timeline-item reveal"><span class="year">۱۴۰۱ - ۱۴۰۳</span><h3>برنامه‌نویس فول‌استک</h3><p class="company">BroTeX</p><p>ساخت وب‌اپلیکیشن‌های سازمانی، API و اتصال به پایگاه داده.</p></div>
+        <div class="timeline-item reveal"><span class="year">۱۴۰۰ - ۱۴۰۱</span><h3>کارآموز / برنامه‌نویس جونیور</h3><p class="company">BroTeX</p><p>شروع مسیر حرفه‌ای، یادگیری JavaScript و ساخت اولین پروژه‌های واقعی.</p></div>
+      </div>
+      <div class="services">
+        <div class="service-card reveal"><span>🌐</span><h3>طراحی سایت</h3><p>سایت شرکتی، شخصی و فروشگاهی کاملاً ریسپانسیو</p></div>
+        <div class="service-card reveal"><span>⚙️</span><h3>توسعه بک‌اند</h3><p>API، پایگاه داده و منطق سرور امن و مقیاس‌پذیر</p></div>
+        <div class="service-card reveal"><span>🚀</span><h3>بهینه‌سازی</h3><p>افزایش سرعت، سئو تکنیکال و بهبود تجربه کاربری</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container reveal">
+      <span class="section-label">تماس با من</span>
+      <h2 class="section-title">پروژه‌ای در ذهن دارید؟ بیایید صحبت کنیم</h2>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div><label for="name">نام و نام خانوادگی</label><input id="name" type="text" placeholder="نام شما" required></div>
+          <div><label for="email">ایمیل</label><input id="email" type="email" dir="ltr" placeholder="BroTeX.DeV@gmail.com" required></div>
+        </div>
+        <div><label for="subject">موضوع</label><input id="subject" type="text" placeholder="موضوع پیام" required></div>
+        <div><label for="message">پیام شما</label><textarea id="message" rows="6" placeholder="درباره پروژه‌تان بنویسید..." required></textarea></div>
+        <button type="submit" class="btn primary magnetic">ارسال پیام ✉️</button>
+        <p id="formMsg" class="form-msg"></p>
+      </form>
+      <div class="bale-box">
+        <p style="color:var(--muted);margin-bottom:14px">یا سریع‌تر از طریق کانال بله با BroTeX در ارتباط باشید:</p>
+        <a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">کانال بله BroTeX ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-wrap">
+    <div class="footer-logo">
+      <img src="moz.png" alt="لوگوی BroTeX">
+      <p>© <span id="year"></span> BroTeX — تمامی حقوق محفوظ است.</p>
+    </div>
+    <p><a href="https://ble.ir/itz_brotex" target="_blank" rel="noopener">ble.ir/itz_brotex</a></p>
+  </div>
+</footer>
+
+<button id="topBtn" aria-label="بازگشت به بالا">↑</button>
+
+<script>
+// ---------- پری‌لودر ----------
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('preloader').classList.add('done'),900));
+setTimeout(()=>document.getElementById('preloader').classList.add('done'),3200);
+
+// ---------- منوی موبایل ----------
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+// ---------- تایپینگ ----------
+const roles=['توسعه‌دهنده فرانت‌اند','برنامه‌نویس فول‌استک','طراح رابط کاربری','متخصص تجربه کاربری'];
+const typingEl=document.getElementById('typing');
+let roleIndex=0,charIndex=0,deleting=false;
+function typeEffect(){
+  const word=roles[roleIndex];
+  typingEl.textContent=word.slice(0,charIndex);
+  if(!deleting){
+    charIndex++;
+    if(charIndex>word.length){deleting=true;return setTimeout(typeEffect,1400);}
+  }else{
+    charIndex--;
+    if(charIndex===0){deleting=false;roleIndex=(roleIndex+1)%roles.length;}
+  }
+  setTimeout(typeEffect,deleting?45:95);
+}
+typeEffect();
+
+// ---------- مارکی: تکرار برای حلقه بی‌نهایت ----------
+const track=document.getElementById('marqueeTrack');
+track.innerHTML+=track.innerHTML;
+
+// ---------- ذرات پس‌زمینه ----------
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resizeCanvas(){
+  W=canvas.width=innerWidth;H=canvas.height=innerHeight;
+  const count=Math.min(90,Math.floor(W*H/18000));
+  particles=Array.from({length:count},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,
+    r:Math.random()*1.8+.6
+  }));
+}
+resizeCanvas();addEventListener('resize',resizeCanvas);
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,255,102,.75)';ctx.fill();
+  });
+  for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){
+    const a=particles[i],b=particles[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<125){
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle='rgba(0,255,102,'+(0.16*(1-d/125))+')';ctx.lineWidth=1;ctx.stroke();
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ---------- کرسر نوری نرم ----------
+const glowEl=document.getElementById('cursorGlow');
+let mx=innerWidth/2,my=innerHeight/2,gx=mx,gy=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function moveGlow(){
+  gx+=(mx-gx)*.08;gy+=(my-gy)*.08;
+  glowEl.style.transform='translate('+gx+'px,'+gy+'px)';
+  requestAnimationFrame(moveGlow);
+})();
+
+// ---------- ظهور هنگام اسکرول (با تأخیر پلکانی) ----------
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target;
+      el.style.transitionDelay=(el.dataset.delay||0)+'ms';
+      el.classList.add('visible');
+      revealObserver.unobserve(el);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  const siblings=[...el.parentElement.querySelectorAll(':scope > .reveal')];
+  el.dataset.delay=(siblings.indexOf(el)%3)*120;
+  revealObserver.observe(el);
+});
+
+// ---------- نوار مهارت‌ها ----------
+const skillObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('.bar span').forEach(bar=>{bar.style.width=bar.dataset.width;});
+    }
+  });
+},{threshold:.25});
+const skillsSection=document.getElementById('skills');
+if(skillsSection)skillObserver.observe(skillsSection);
+
+// ---------- شمارنده آماری ----------
+const counterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    const el=entry.target,target=+el.dataset.count,start=performance.now(),dur=1400;
+    (function tick(now){
+      const p=Math.min((now-start)/dur,1),eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*eased).toLocaleString('fa-IR')+'+';
+      if(p<1)requestAnimationFrame(tick);
+    })(start);
+    counterObserver.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>counterObserver.observe(el));
+
+// ---------- تیلت سه‌بعدی کارت هیرو ----------
+const tiltEls=document.querySelectorAll('.tilt');
+tiltEls.forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)';
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform='';});
+});
+
+// ---------- دکمه‌های مغناطیسی ----------
+if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.magnetic').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)';
+    });
+    el.addEventListener('mouseleave',()=>{el.style.transform='';});
+  });
+}
+
+// ---------- ریپل کلیک روی دکمه‌ها ----------
+document.querySelectorAll('.btn').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    const r=this.getBoundingClientRect(),span=document.createElement('span');
+    span.className='ripple';
+    const size=Math.max(r.width,r.height);
+    span.style.width=span.style.height=size+'px';
+    span.style.left=(e.clientX-r.left-size/2)+'px';
+    span.style.top=(e.clientY-r.top-size/2)+'px';
+    this.appendChild(span);
+    setTimeout(()=>span.remove(),620);
+  });
+});
+
+// ---------- فیلتر پروژه‌ها ----------
+document.querySelectorAll('.filter').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter=btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card=>{
+      const show=filter==='all'||card.dataset.category===filter;
+      card.classList.toggle('hide',!show);
+      if(show){card.classList.add('visible');card.style.transitionDelay='0ms';}
+    });
+  });
+});
+
+// ---------- تم روشن / تیره ----------
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{
+  document.body.classList.toggle('light');
+  themeBtn.textContent=document.body.classList.contains('light')?'☀️':'🌙';
+});
+
+// ---------- فرم تماس ----------
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const msg=document.getElementById('formMsg');
+  msg.textContent='پیام شما با موفقیت ثبت شد. به‌زودی پاسخ می‌دهم ✓';
+  this.reset();
+  setTimeout(()=>msg.textContent='',5000);
+});
+
+// ---------- پروگرس اسکرول + دکمه بازگشت ----------
+const topBtn=document.getElementById('topBtn');
+const progress=document.getElementById('scrollProgress');
+addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?(scrollY/max)*100:0)+'%';
+  topBtn.style.display=scrollY>500?'block':'none';
+},{passive:true});
+topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
