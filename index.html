@@ -38,15 +38,19 @@ main{position:relative;z-index:2}
 
 /* ---------- انیمیشن شروع سایت ---------- */
 body.loading{overflow:hidden}
-#preloader{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:1;visibility:visible;transition:opacity .85s cubic-bezier(.7,0,.2,1),visibility .85s}
+#preloader{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:1;visibility:visible;overflow:hidden;transition:opacity .85s cubic-bezier(.7,0,.2,1),visibility .85s}
 #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
-.preloader-mark{width:150px;height:150px;display:grid;place-items:center;position:relative;animation:markEnter 1s cubic-bezier(.16,1,.3,1) both}
+.preloader-flash{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 47%,rgba(0,255,102,.95) 0%,rgba(0,255,102,.68) 13%,rgba(0,255,102,.28) 35%,rgba(0,255,102,.08) 58%,transparent 75%);clip-path:circle(0% at 50% 47%);animation:greenBurst 1.35s .85s cubic-bezier(.16,1,.3,1) forwards}
+#preloader::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(0,255,102,.12);opacity:0;animation:greenWash .8s 1.15s ease-out forwards}
+.preloader-mark{z-index:2;width:150px;height:150px;display:grid;place-items:center;position:relative;animation:markEnter 1s cubic-bezier(.16,1,.3,1) both}
 .preloader-mark::before,.preloader-mark::after{content:"";position:absolute;inset:-13px;border:1px solid rgba(0,255,102,.65);border-radius:34px;transform:rotate(45deg);animation:ringReveal 1.4s ease-out both}
 .preloader-mark::after{inset:-25px;border-color:rgba(0,255,102,.22);animation-delay:.15s}
 #preloader img{width:100%;height:100%;object-fit:contain;border:0;border-radius:0;padding:8px;filter:drop-shadow(0 0 18px rgba(0,255,102,.8));animation:logoFloat 2s ease-in-out infinite}
 #preloader p{color:#00ff66;font-weight:900;font-size:1.15rem;letter-spacing:5px;text-shadow:0 0 18px rgba(0,255,102,.8);animation:textReveal .8s .25s both}
 .loader-bar{width:190px;height:3px;background:rgba(0,255,102,.16);border-radius:99px;overflow:hidden;position:relative}
 .loader-bar span{display:block;width:42%;height:100%;background:#00ff66;border-radius:99px;box-shadow:0 0 16px #00ff66;animation:loadSlide 1.15s ease-in-out infinite}
+@keyframes greenBurst{0%{clip-path:circle(0% at 50% 47%);opacity:.2}35%{opacity:1}100%{clip-path:circle(150% at 50% 47%);opacity:0}}
+@keyframes greenWash{0%{opacity:0}45%{opacity:.9}100%{opacity:0}}
 @keyframes markEnter{from{opacity:0;transform:scale(.55) rotate(-18deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes ringReveal{0%{opacity:0;transform:rotate(45deg) scale(.55)}55%{opacity:1}100%{opacity:.5;transform:rotate(135deg) scale(1)}}
 @keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.035)}}
@@ -242,6 +246,7 @@ body.light footer{background:#dfffd8}
 <body>
 
 <div id="preloader" role="status" aria-label="در حال بارگذاری سایت">
+  <div class="preloader-flash"></div>
   <div class="preloader-mark"><img src="moz.png" alt="لوگوی B"></div>
   <p>BroTeX</p>
   <div class="loader-bar"><span></span></div>
@@ -582,8 +587,8 @@ function closePreloader(){
   document.body.classList.remove('loading');
   setTimeout(()=>preloader.remove(),950);
 }
-window.addEventListener('load',()=>setTimeout(closePreloader,1500));
-setTimeout(closePreloader,5000);
+window.addEventListener('load',()=>setTimeout(closePreloader,2300));
+setTimeout(closePreloader,6500);
 
 // ---------- منوی موبایل ----------
 const menuBtn=document.getElementById('menuBtn');
